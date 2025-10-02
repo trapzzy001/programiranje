@@ -18,6 +18,27 @@ def ocisti_tekst(tekst):
     lista_rijeci = tekst.split()
     return lista_rijeci
     return tekst
+#Funkcija za brojanje frekvencije riječi u tekstu
+def broji_frekvenciju(lista_rijeci):
+    # 1. Kreiramo prazan rječnik koji će čuvati rezultate
+    rjecnik_frekvencija = {}
+    # 2. Prolazimo kroz svaku riječ u primljenoj listi.
+    for rijec in lista_rijeci:
+        if rijec in rjecnik_frekvencija:
+            rjecnik_frekvencija[rijec] +=1
+        else:
+            rjecnik_frekvencija[rijec] = 1
+    return rjecnik_frekvencija
+#čiščenje teksta od veznika i sličnih riječi
+def ukloni_stop_words(rijecnik_frekvencija, stop_words_lista):
+    ocisceni_rijecnik = {}
+    for rijec, frekvencija in rijecnik_frekvencija.items():
+        if rijec not in stop_words_lista:
+            ocisceni_rijecnik[rijec] = frekvencija
+    return ocisceni_rijecnik
+    
+    return rijecnik_frekvencija
+STOP_WORDS = ['i', 'u', 'na', 'je', 'se', 'su', 's', 'za', 'o', 'a', 'pa', 'te', 'li', 'da', 'ali', 'bi', 'bio', 'bila', 'što', 'ga', 'mu', 'joj', 'ih']
 
 #glavni dio programa
 if __name__ == '__main__':
@@ -39,5 +60,20 @@ if __name__ == '__main__':
         print('-' * 40)
         print(procisceni_tekst)
         print('-' * 40)
+        #Novi dio - pozivamo novu funkciju
+        print("Brojim frekvenciju riječi...")
+        broj_rijeci = broji_frekvenciju(procisceni_tekst)
+        print("Brojanje završeno")
+
+        #Ispisujemo rezultat da vidim što smo dobili
+        print("\--- Rječnik frekvencije ---")
+        print(broj_rijeci)
+        print("---------------------------")
+
+        #filtriranje i sortiranje
+        ociscene_frekvencije = ukloni_stop_words(broj_rijeci, STOP_WORDS)
+        print("\n--- Očišćeni riječnik frekvencija ---")
+        print(ociscene_frekvencije)
+        print("---------------------------")
     else:
         print("program se prekida jer tekst nije pročišćen")
